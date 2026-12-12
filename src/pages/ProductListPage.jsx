@@ -1,17 +1,40 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { getProducts } from '../api/products';
+import { Link } from "react-router-dom";
 
+import './ProductListPage.css'
 
 function ProductListPage() {
-  // The state variable `products` is currently an empty array [], 
-  // but you should use it to store the response from the Fake Store API (the list of products).
   const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
 
-  // To fetch the list of products, set up an effect with the `useEffect` hook:
+  useEffect(() => {
+    getProducts()
+      .then((data) => setProducts(data))
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false))
+  }, [] );
 
 
   return (
     <div className="ProductListPage">
-      {/* Render list of products here */}
+      {loading && <p className="loading">Store loading...</p>}
+      {error && <p className="error">{error}</p>}
+
+      {!loading && !error && (
+        <div className="product-list">
+          {products.map(product => (
+            <div key={product.id} className="card">
+              <img src={product.image} alt={product.title} className="thumb" />
+              <Link to={`/product/details/${product.id}`} className="name">{product.title}</Link>
+              <p className="category">{product.category}</p>
+              <p className="price">{product.price}</p>
+              <p className="description">{product.description}</p>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
