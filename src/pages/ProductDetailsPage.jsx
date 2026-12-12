@@ -1,23 +1,46 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { getProduct } from "../api/products";
 
 
 function ProductDetailsPage() {
   // The state variable `product` is currently an empty object {},
   // but you should use it to store the response from the Fake Store API (the product details).
   const [product, setProduct] = useState({});
+  const { productId } = useParams()
+
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState("")
 
 
-  // The `productId` coming from the URL parameter is available in the URL path.
-  // You can access it with the `useParams` hook from react-router-dom.
 
+  useEffect(() => {
+    getProduct(productId)
+    .then(product => setProduct(product))
+    .catch(err => setError(err))
+    .finally(() => setLoading(false))
+  }, [productId])
 
-  // To fetch the product details, set up an effect with the `useEffect` hook:
+  if (loading) {
+    return <div> Cargando producto...</div>
+  }
 
-
+  if (error) {
+    return <div>{error.message}</div>
+  }
 
   return (
-    <div className="ProductDetailsPage">
-    {/* Render product details here */}
+    <div className="productDetailsPage">
+      <img src={product.image} />
+      <p className="category">{product.category}</p>
+      <p className="title"> {product.title}</p>
+      <div className="priceDescription">
+        <p>{product.description}</p>
+        <p className="price">${product.price}</p>
+      </div>
+      <Link to={"/"}>
+      <button> Volver </button>
+      </Link>
     </div>
   );
 }
