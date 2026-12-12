@@ -33,7 +33,7 @@ function ProductListPage() {
     <div className="ProductListPage">
       <h1>Products</h1>
         {products.map(product => (
-          <Link key={product.id} to={`product/details/${product.id}`}>
+          <Link key={product.id} to={`/product/details/${product.id}`}>
             <div className="card">
                 <img src={product.image}></img>
                 <h2>{product.title}</h2>

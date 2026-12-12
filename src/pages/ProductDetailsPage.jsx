@@ -17,6 +17,8 @@ function ProductDetailsPage() {
 
   // To fetch the product details, set up an effect with the `useEffect` hook:
   useEffect(() => {
+    setLoading(true)
+    setError(null)
     getProduct(productId)
     .then(data => setProduct(data))
     .catch(err => setError(err.message))
