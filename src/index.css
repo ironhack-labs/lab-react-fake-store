@@ -28,6 +28,10 @@ body {
   color: var(--text-color);
 }
 
+* {
+  box-sizing: border-box;
+}
+
 /* Container */
 .container {
   max-width: 1400px;

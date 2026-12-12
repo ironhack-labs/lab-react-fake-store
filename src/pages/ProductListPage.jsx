@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { getProducts } from '../api/products';
+import { Link } from "react-router-dom";
 
 import './ProductListPage.css'
-import { Link } from "react-router-dom";
 
 function ProductListPage() {
   const [products, setProducts] = useState([]);
@@ -23,11 +23,11 @@ function ProductListPage() {
       {error && <p className="error">{error}</p>}
 
       {!loading && !error && (
-        <div className="product-list content">
+        <div className="product-list">
           {products.map(product => (
             <div key={product.id} className="card">
               <img src={product.image} alt={product.title} className="thumb" />
-              <Link to={`/products/details/${product.id}`} className="name">{product.title}</Link>
+              <Link to={`/product/details/${product.id}`} className="name">{product.title}</Link>
               <p className="category">{product.category}</p>
               <p className="price">{product.price}</p>
               <p className="description">{product.description}</p>

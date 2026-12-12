@@ -1,23 +1,48 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { getProduct } from "../api/products"
+import { Link, useParams } from "react-router-dom";
+
+import './ProductDetailsPage.css'
 
 
 function ProductDetailsPage() {
-  // The state variable `product` is currently an empty object {},
-  // but you should use it to store the response from the Fake Store API (the product details).
+  const { productId } = useParams()
+
   const [product, setProduct] = useState({});
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
 
-
-  // The `productId` coming from the URL parameter is available in the URL path.
-  // You can access it with the `useParams` hook from react-router-dom.
-
-
-  // To fetch the product details, set up an effect with the `useEffect` hook:
-
-
+  useEffect(() => {
+    getProduct(productId)
+      .then(data => setProduct(data))
+      .catch(err => {
+        if (err.response && err.response.status === 404) {
+          setError('Este producto no existe')
+        } else {
+          setError(err.message)
+        }
+      })
+      .finally(() => setLoading(false))
+  }, [productId])
 
   return (
     <div className="ProductDetailsPage">
-    {/* Render product details here */}
+    {loading && <p className="loading">Product loading...</p>}
+    {error && <p className="error">{error}</p>}
+
+    {!loading && !error && (
+      <div className="product-detail">
+        <img src={product.image} alt={product.title} className="thumb" />
+        <p className="category">{product.category}</p>
+        <p className="title">{product.title}</p>
+        <div className="flex-center content">
+          <p className="description ">{product.description}</p>
+          <p className="price">{product.price} $</p>
+        </div>
+        <Link to="/" className="btn-primary">Back</Link>
+      </div>
+
+    )}
     </div>
   );
 }
