@@ -72,6 +72,26 @@
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   padding: 16px;
   border-radius: 8px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 90%;
+  height: 200px;
+}
+
+.card img {
+  height: 180px;
+  width: 160px;
+  border: 1px solid rgb(195, 195, 195);
+  margin-right: 30px;
+}
+
+.card p {
+  width: 20%;
+}
+
+.title {
+  font-weight: bold;
 }
 
 .content {
@@ -80,4 +100,53 @@
 
 .content.shifted {
   margin-left: 250px;
+}
+
+/* Product Detail */
+
+.productDetailsPage {
+  background-color: white;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.productDetailsPage img {
+  height: 400px;
+  width: auto;
+  border: 1px solid rgb(161, 161, 161);
+}
+
+.productDetailsPage .category {
+  background-color: rgb(59, 13, 157);
+  margin: 10px 0;
+  padding: 2px 5px;
+  color: white;
+  border-radius: 5px;
+}
+
+.productDetailsPage .title {
+  font-size: 1.6rem;
+  padding: 10px 0;
+}
+
+.productDetailsPage .priceDescription {
+  display: flex;
+}
+
+.productDetailsPage .priceDescription p {
+  width: 40%;
+}
+
+.productDetailsPage .priceDescription .price {
+  font-weight: bold;
+  color: rgb(59, 13, 157);
+}
+
+.productDetailsPage button {
+  background-color: rgb(76, 183, 76);
+  padding: 5px 10px;
+  color: white;
+  border-radius: 6px;
 }
