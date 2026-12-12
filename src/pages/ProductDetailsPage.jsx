@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useParams } from "react-router-dom";
+import  axios  from "axios";
 
 
 function ProductDetailsPage() {
@@ -10,14 +12,25 @@ function ProductDetailsPage() {
   // The `productId` coming from the URL parameter is available in the URL path.
   // You can access it with the `useParams` hook from react-router-dom.
 
+  const {productId} = useParams()
+
 
   // To fetch the product details, set up an effect with the `useEffect` hook:
-
+    useEffect(()=>{
+      axios.get(`https://fakestoreapi.com/products/${productId}`)
+      .then((response) => setProduct(response.data))
+    },[productId]
+  )
 
 
   return (
     <div className="ProductDetailsPage">
-    {/* Render product details here */}
+        <img src={product.image} alt="" />
+        <p>{product.category}</p>
+        <p>{product.title}</p>
+        <p>{product.price}</p>
+        <p>{product.description}</p>
+    
     </div>
   );
 }
