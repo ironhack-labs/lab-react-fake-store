@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { getProducts } from '../api/products';
 
 import './ProductListPage.css'
+import { Link } from "react-router-dom";
 
 function ProductListPage() {
   const [products, setProducts] = useState([]);
@@ -26,7 +27,7 @@ function ProductListPage() {
           {products.map(product => (
             <div key={product.id} className="card">
               <img src={product.image} alt={product.title} className="thumb" />
-              <p className="name">{product.title}</p>
+              <Link to={`/products/details/${product.id}`} className="name">{product.title}</Link>
               <p className="category">{product.category}</p>
               <p className="price">{product.price}</p>
               <p className="description">{product.description}</p>
