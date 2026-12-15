@@ -6,29 +6,31 @@ function CartPage() {
     const [cartProducts, setCartPoducts] = useState([])
 
     useEffect(() => {
-        axios.get("https://fakestoreapi.com/carts/:id")
-            .then((response) => {
+
+      Promise.all([
+        axios.get("https://fakestoreapi.com/carts/5"),
+        axios.get("https://fakestoreapi.com/products")
+      ])
+            .then(([cartResponse, productsResponse]) => {
                
-                const items = response.data.products
+                const items = cartResponse.data.products
+                const products = productsResponse.data
 
-                const requests = item.map((item) => {
-                     return axios.get(
-                        `https://fakestoreapi.com/products/${item.productId}`
-                     )
-                     .then((response) => {
-                        return {
-                            ...response.data,
-                            quantity: item.quantity
-                        }
-                     })
+                const detailedCart = items.map((item) => {
+                    const product = products.find((product) => 
+                        product.id === item.productId
+                )
+
+                return {
+                    ...product,
+                    quantity: item.quantity
+
+                }
                 })
+            
+                setCartProducts(detailedCart)
 
-                return promise.all(requests)
-            })
-
-            .then((products) => {
-                setCartProducts(products)
-            })
+                })
 
             .catch((error) => {
                 console.log(error)
