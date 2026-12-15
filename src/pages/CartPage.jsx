@@ -3,7 +3,7 @@ import axios from 'axios';
 
 function CartPage() {
 
-    const [cartProducts, setCartPoducts] = useState([])
+    const [cartProducts, setCartProducts] = useState([])
 
     useEffect(() => {
 
@@ -18,7 +18,7 @@ function CartPage() {
 
                 const detailedCart = items.map((item) => {
                     const product = products.find((product) => 
-                        product.id === item.productId
+                        productId === item.productId
                 )
 
                 return {
